@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Zhenxuan Ding’s academic homepage, education, and papers in humanoid robotics and deformable manipulation.">
+  <meta name="description" content="Education, skills, internship experience, and robotics research by Zhenxuan Ding.">
   <title>Zhenxuan Ding | Academic Homepage</title>
   <style>
     :root {
@@ -13,6 +13,7 @@
       --muted: #4a5b53;
       --line: #dce5de;
       --accent: #205a45;
+      --light: #f0f5f0;
       --serif: Georgia, "Times New Roman", serif;
       --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
@@ -20,90 +21,134 @@
     body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); }
     a { color: var(--accent); text-underline-offset: .2em; }
     a:hover { color: #113d2c; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
-    .page { width: min(100% - 3rem, 55rem); margin-inline: auto; }
-    nav { display: flex; justify-content: flex-end; gap: 1.65rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
-    nav a { color: var(--muted); font-size: .9rem; font-weight: 600; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .page { width: min(100% - 3rem, 61rem); margin-inline: auto; }
+    nav { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .55rem 1.65rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+    nav a { color: var(--muted); font-size: .9rem; font-weight: 650; text-decoration: none; }
     nav a:hover { text-decoration: underline; }
+    .intro { padding-block: clamp(2rem, 4vw, 3rem) 1.9rem; }
+    .name-zh { margin: 0 0 .36rem; color: var(--accent); font-size: 1.12rem; font-weight: 650; }
+    h1, h2, h3, h4 { margin: 0; }
+    h1, h2, h4 { font-family: var(--serif); font-weight: 400; }
+    h1 { font-size: clamp(3.05rem, 10vw, 5.85rem); line-height: 1.02; letter-spacing: -.06em; }
+    h2 { font-size: clamp(1.95rem, 4.7vw, 2.45rem); line-height: 1.2; }
+    h3 { font-size: 1.04rem; font-weight: 680; }
     section { scroll-margin-top: 1rem; }
-    .intro { padding-block: clamp(2.1rem, 5vw, 3.65rem) 2.45rem; }
-    .name-zh { margin: 0 0 .4rem; color: var(--accent); font-size: 1.1rem; font-weight: 600; }
-    h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; }
-    h1 { font-size: clamp(2.8rem, 8.5vw, 4.65rem); line-height: 1.06; letter-spacing: -.05em; }
-    .timeline { margin: 1.55rem 0 0; }
-    .timeline div { display: grid; grid-template-columns: 9.25rem minmax(0, 1fr); gap: 1rem; padding-block: .35rem; }
-    .timeline dt { color: var(--accent); font-size: .94rem; font-weight: 650; font-variant-numeric: tabular-nums; }
-    .timeline dd { margin: 0; }
-    .papers { border-top: 1px solid var(--line); padding-block: 1.65rem 2.65rem; }
-    h2 { font-size: 2.2rem; line-height: 1.2; margin-bottom: .75rem; }
-    .paper-list { margin: 0; padding: 0; list-style: none; }
-    .paper-list li { padding: 1.45rem 0 1.65rem; }
+    .block { padding-block: 1.45rem 2.1rem; border-top: 1px solid var(--line); }
+    .education { list-style: none; padding: 0; margin: .85rem 0 1.15rem; }
+    .education li, .experience-entry { display: grid; grid-template-columns: 9.25rem minmax(0, 1fr); align-items: baseline; gap: 1rem; padding-block: .48rem; }
+    .education li + li { border-top: 1px solid var(--line); }
+    .date, .project-period { color: var(--accent); font-size: .92rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .school { display: block; font-size: 1.13rem; }
+    .details { color: var(--muted); }
+    .qualifications { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr); gap: .9rem 2rem; background: var(--light); border-radius: .4rem; padding: 1rem 1.2rem; }
+    .qualifications p { margin: .2rem 0 0; color: var(--muted); font-size: .96rem; }
+    .experience h2 { margin-bottom: .95rem; }
+    .experience-entries { margin: .2rem 0 .75rem; }
+    .experience-entry + .experience-entry { border-top: 1px solid var(--line); }
+    .experience-entry p { margin: .14rem 0 0; }
+    .project-entry { margin-top: .75rem; padding: .8rem 1.15rem; border-inline-start: 2px solid var(--accent); background: var(--light); }
+    .project-title { font-size: 1.1rem; font-weight: 680; }
+    .project-entry p { margin: .22rem 0 0; }
+    .projects-heading { border-top: 1px solid var(--line); padding-top: 1.2rem; }
+    .paper-topics { margin: .4rem 0 .5rem; color: var(--muted); }
+    .paper-list { margin: .35rem 0 0; padding: 0; list-style: none; }
+    .paper-list li { padding-block: 1.25rem; }
     .paper-list li + li { border-top: 1px solid var(--line); }
-    h3 { font-size: clamp(1.25rem, 3.5vw, 1.65rem); line-height: 1.3; letter-spacing: -.014em; }
-    .abstract { margin: .56rem 0 0; color: var(--muted); }
-    @media (max-width: 35rem) {
-      .page { width: min(100% - 2rem, 55rem); }
-      nav { padding-block: .9rem; }
-      .timeline div { grid-template-columns: 1fr; gap: .06rem; padding-block: .4rem; }
-      .timeline { margin-top: 1.25rem; }
-    }
-    .interests { margin: 1.25rem 0 0; max-width: 46rem; color: var(--muted); }
-    .interests strong { color: var(--ink); margin-right: .4rem; }
-    .workflow { margin: 0 0 1rem; }
-    .diagram { border: 1px solid var(--line); background: white; border-radius: .45rem; color: var(--accent); display: block; width: 100%; padding: .8rem 1rem .6rem; font: 600 .875rem/1.45 var(--sans); text-align: right; cursor: zoom-in; }
+    .paper-list article { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr); gap: 1.25rem; align-items: start; }
+    .paper-copy h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.2rem, 3vw, 1.55rem); line-height: 1.25; }
+    .project-period { margin: .38rem 0 0; }
+    .abstract { margin: .55rem 0 0; color: var(--muted); }
+    .workflow { margin: 0; }
+    .diagram { border: 1px solid var(--line); background: white; border-radius: .4rem; color: var(--accent); display: block; width: 100%; padding: .65rem .65rem .48rem; font: 650 .88rem/1.45 var(--sans); text-align: right; cursor: zoom-in; }
     .diagram:hover { border-color: var(--accent); }
-    .diagram:focus-visible, .close-diagram:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    .diagram img { display: block; max-width: 100%; width: auto; height: auto; max-height: 23rem; margin-inline: auto; }
-    .diagram span { display: inline-block; margin-top: .55rem; }
-    .diagram-viewer { width: min(72rem, 94vw); max-height: 92vh; padding: 0; border: 1px solid var(--line); border-radius: .6rem; color: var(--ink); background: white; }
+    .diagram img { display: block; max-width: 100%; width: auto; height: auto; margin-inline: auto; }
+    .diagram span { display: inline-block; margin-top: .45rem; }
+    .diagram-viewer { width: min(72rem, 94vw); max-height: 92vh; padding: 0; border: 1px solid var(--line); border-radius: .55rem; color: var(--ink); background: white; }
     .diagram-viewer::backdrop { background: rgb(13 27 21 / 65%); }
     .viewer-head { display: flex; justify-content: space-between; align-items: center; gap: .85rem; padding: .55rem 1rem; border-bottom: 1px solid var(--line); }
-    .viewer-head h2 { margin: 0; font: 650 1rem/1.4 var(--sans); }
+    .viewer-head h2 { font: 650 1rem/1.4 var(--sans); }
     .viewer-head form { margin: 0; }
     .close-diagram { border: 1px solid var(--line); border-radius: .25rem; background: white; padding: .45rem .7rem; color: var(--accent); font: inherit; cursor: pointer; }
     .diagram-scroll { overflow: auto; padding: .85rem; }
     .diagram-scroll img { display: block; width: 100%; min-width: 43rem; height: auto; }
-    @media (max-width: 35rem) { .diagram { padding-inline: .5rem; } }
+    @media (max-width: 43rem) {
+      .page { width: min(100% - 2rem, 61rem); }
+      .qualifications, .paper-list article { grid-template-columns: 1fr; }
+      .paper-list article { gap: .8rem; }
+    }
+    @media (max-width: 34rem) {
+      nav { justify-content: flex-start; }
+      .education li, .experience-entry { grid-template-columns: 1fr; gap: .08rem; }
+    }
   </style>
 </head>
 <body>
   <div class="page">
     <header>
       <nav aria-label="On this page">
-        <a href="#about">About</a>
+        <a href="#education">Education &amp; Skills</a>
+        <a href="#experience">Experience &amp; Projects</a>
         <a href="#papers">Papers</a>
       </nav>
+      <div class="intro">
+        <p class="name-zh" lang="zh-Hans">丁振轩</p>
+        <h1>Zhenxuan Ding</h1>
+      </div>
     </header>
     <main>
-      <section class="intro" id="about" aria-labelledby="name">
-        <p class="name-zh" lang="zh-Hans">丁振轩</p>
-        <h1 id="name">Zhenxuan Ding</h1>
-        <p class="interests"><strong>Research interests</strong> Humanoid locomotion, robotic grasping, data augmentation, and deformable object manipulation.</p>
-        <dl class="timeline">
+      <section class="block" id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education &amp; Skills</h2>
+        <ol class="education" role="list">
+          <li>
+            <span class="date">2020–2024</span>
+            <div><strong class="school">Hohai University</strong><span class="details">Undergraduate studies in Robotics Engineering · Overall grade 80.04/100</span></div>
+          </li>
+          <li>
+            <span class="date">2025–Present</span>
+            <div><strong class="school">Beijing University of Chemical Technology</strong><span class="details">Mechanics</span></div>
+          </li>
+        </ol>
+        <div class="qualifications">
           <div>
-            <dt>2020–2024</dt>
-            <dd>Undergraduate studies in Robotics Engineering, Hohai University</dd>
+            <h3>English</h3>
+            <p>CET-6 542 · IELTS 7.0 (2024, expired)</p>
           </div>
           <div>
-            <dt>2023–2024</dt>
-            <dd>Robotics Engineering Program participant, RWTH Aachen University</dd>
+            <h3>Technical skills</h3>
+            <p>Isaac Lab, MuJoCo, reinforcement learning, robot motion retargeting, and VLA/WAM experiments on real robots.</p>
           </div>
-          <div>
-            <dt>2025–Present</dt>
-            <dd>Mechanical Engineering student, Beijing University of Chemical Technology</dd>
-          </div>
-          <div>
-            <dt>2025–Present</dt>
-            <dd>Intern, Humanoid Robotics Institute, Noetix Robotics (<span lang="zh-Hans">松延动力人形研究院</span>)</dd>
-          </div>
-          <div>
-            <dt>IELTS</dt>
-            <dd>7.0</dd>
-          </div>
-        </dl>
+        </div>
       </section>
-      <section class="papers" id="papers" aria-labelledby="papers-title">
+      <section class="block experience" id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience &amp; Projects</h2>
+        <h3>Internship &amp; Exchange</h3>
+        <div class="experience-entries">
+          <div class="experience-entry">
+            <span class="date">2025–Present</span>
+            <div>
+              <strong>Noetix Robotics, Humanoid Robotics Institute</strong> <span class="details" lang="zh-Hans">松延动力人形研究院</span>
+              <p class="details">Internship in perceptive humanoid locomotion.</p>
+            </div>
+          </div>
+          <div class="experience-entry">
+            <span class="date">2023–2024</span>
+            <div>
+              <strong>RWTH Aachen University</strong>
+              <p class="details">Robotics Engineering exchange program.</p>
+            </div>
+          </div>
+        </div>
+        <h3 class="projects-heading">Projects</h3>
+        <article class="project-entry" aria-labelledby="robot-games-title">
+          <time class="date" datetime="2026-08">2026.08</time>
+          <h4 class="project-title" id="robot-games-title">2nd World Humanoid Robot Games</h4>
+          <p class="details">Participated in the Noetix E1 obstacle-racing project. I worked on terrain design, reinforcement learning rewards and termination conditions, and hardware testing.</p>
+        </article>
+      </section>
+      <section class="block" id="papers" aria-labelledby="papers-title">
         <h2 id="papers-title">Papers</h2>
+        <p class="paper-topics">Humanoid locomotion, robotic grasping, data augmentation, and deformable object manipulation.</p>
         <ol class="paper-list" role="list">
           <li>
             <article aria-labelledby="perception-title">
@@ -113,8 +158,11 @@
                   <span aria-hidden="true">View full size</span>
                 </button>
               </figure>
-              <h3 id="perception-title">Perception-Regulated Residual Mixture-of-Experts for Humanoid Locomotion on Discontinuous Terrain</h3>
+              <div class="paper-copy">
+                <h3 id="perception-title">Perception-Regulated Residual Mixture-of-Experts for Humanoid Locomotion on Discontinuous Terrain</h3>
+              <p class="project-period">Project period <time datetime="2026-03">2026.03</time>–<time datetime="2026-08">2026.08</time></p>
               <p class="abstract">To cross gaps and step onto narrow stones, a humanoid must adjust its stride before contact. AR²-RMoE combines a shared gait policy with four residual experts. Changes in onboard depth regulate both the size of the correction and how strongly the policy weights each expert. In simulation, success rose from 91.38% to 97.24% on gaps and from 77.36% to 90.04% on stepping stones. The same policy ran on the physical E1 using onboard depth and proprioception.</p>
+              </div>
             </article>
           </li>
           <li>
@@ -125,8 +173,11 @@
                   <span aria-hidden="true">View full size</span>
                 </button>
               </figure>
-              <h3 id="grail-title"><a href="https://arxiv.org/abs/2611.14981">From a Single RGB Image to Robot Execution: Metric Scene Alignment and Contact-Guided Retargeting</a></h3>
+              <div class="paper-copy">
+                <h3 id="grail-title"><a href="https://arxiv.org/abs/2611.14981">From a Single RGB Image to Robot Execution: Metric Scene Alignment and Contact-Guided Retargeting</a></h3>
+              <p class="project-period">Project period <time datetime="2026-06">2026.06</time>–<time datetime="2026-09">2026.09</time></p>
               <p class="abstract">We generate an executable humanoid reference motion from a single RGB image by reconstructing the scene and generating a human interaction. Before retargeting, JMIR aligns the human motion with the scene. After retargeting, CGRR corrects the robot’s foot support. Pretrained motion trackers can follow the resulting references without scene-specific fine-tuning. The pipeline succeeded in 89% of simulation trials and in 35 of 50 hardware trials on Unitree G1.</p>
+              </div>
             </article>
           </li>
           <li>
@@ -137,8 +188,11 @@
                   <span aria-hidden="true">View full size</span>
                 </button>
               </figure>
-              <h3 id="defordexgen-title">DefordexGen: World-Model-Guided Demonstration Expansion for Bimanual Deformable Manipulation</h3>
+              <div class="paper-copy">
+                <h3 id="defordexgen-title">DefordexGen: World-Model-Guided Demonstration Expansion for Bimanual Deformable Manipulation</h3>
+              <p class="project-period">Project period <time datetime="2026-09">2026.09</time>–<time datetime="2026-12">2026.12</time></p>
               <p class="abstract">DefordexGen expands a small set of demonstrations into physically executable trajectories for dual-arm manipulation of deformable objects. It represents objects as material graphs and learns both how to adapt a motion to the object’s current shape and how the material responds to that motion. The world model evaluates candidate interactions before transfer and helps repair failed trajectories using execution feedback. The study evaluates six simulated manipulation tasks and reports improved downstream performance with ACT and π₀ policies.</p>
+              </div>
             </article>
           </li>
         </ol>
